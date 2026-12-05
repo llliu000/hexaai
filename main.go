@@ -218,7 +218,7 @@ func main() {
 
 	srv := &http.Server{
 		Addr:    ":" + port,
-		Handler: server,
+		Handler: router.WithArkProxy(server),
 	}
 
 	go func() {
