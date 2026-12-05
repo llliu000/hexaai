@@ -38,6 +38,10 @@ func withArkProxy(next http.Handler, transport http.RoundTripper) http.Handler {
 		case path == "/v1/models", strings.HasPrefix(path, "/api/v3/"):
 			dataProxy.ServeHTTP(w, r)
 		case path == "/" && arkActionQuery.MatchString(r.URL.RawQuery):
+			r.Header.Del("X-Forwarded-Proto")
+			r.Header.Del("X-Forwarded-For")
+			r.Header.Del("X-Real-IP")
+
 			credentials := base.Credentials{
 				SecretAccessKey: os.Getenv("SecretAccessKey"),
 				AccessKeyID:     os.Getenv("AccessKeyID"),
