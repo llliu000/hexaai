@@ -86,4 +86,12 @@ func SetVideoRouter(router *gin.Engine) {
 		muleRouter.POST("/:model/generation", controller.RelayTask)
 		muleRouter.GET("/:model/generation/:task_id", controller.RelayTaskFetch)
 	}
+
+	mioRouter := router.Group("/vendors/:vendor/:model/v1/generation")
+	mioRouter.Use(middleware.RouteTag("relay"))
+	mioRouter.Use(middleware.TokenAuth(), middleware.MioRequestConvert(), middleware.Distribute())
+	{
+		mioRouter.POST("", controller.RelayTask)
+		mioRouter.GET("/:task_id", controller.RelayTaskFetch)
+	}
 }

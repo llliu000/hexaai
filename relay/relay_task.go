@@ -16,6 +16,7 @@ import (
 	"github.com/QuantumNous/new-api/relay/channel"
 	"github.com/QuantumNous/new-api/relay/channel/task/ali"
 	"github.com/QuantumNous/new-api/relay/channel/task/doubao"
+	"github.com/QuantumNous/new-api/relay/channel/task/mio"
 	taskmule "github.com/QuantumNous/new-api/relay/channel/task/mule"
 	"github.com/QuantumNous/new-api/relay/channel/task/taskcommon"
 	relaycommon "github.com/QuantumNous/new-api/relay/common"
@@ -412,6 +413,12 @@ func videoFetchByIDRespBodyBuilder(c *gin.Context) (respBody []byte, taskResp *d
 	} else if strings.HasPrefix(c.Request.RequestURI, "/vendors/carrothub/v1/") {
 		if adaptor, ok := GetTaskAdaptor(originTask.Platform).(*taskmule.TaskAdaptor); ok {
 			if respBody, err = adaptor.ConvertToMuleVideo(originTask); nil == err {
+				return
+			}
+		}
+	} else if strings.HasPrefix(c.Request.RequestURI, "/vendors/mtree/") {
+		if adaptor, ok := GetTaskAdaptor(originTask.Platform).(*mio.TaskAdaptor); ok {
+			if respBody, err = adaptor.ConvertToMioVideo(originTask); nil == err {
 				return
 			}
 		}
