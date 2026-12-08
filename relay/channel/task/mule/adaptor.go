@@ -49,8 +49,8 @@ func (a *TaskAdaptor) ValidateRequestAndSetAction(c *gin.Context, info *relaycom
 }
 
 func (a *TaskAdaptor) BuildRequestURL(info *relaycommon.RelayInfo) (string, error) {
-	if a.organization == "fans" {
-		return fmt.Sprintf("%s/api/advanced/generate", a.baseURL), nil
+	if a.organization == "mio" {
+		return fmt.Sprintf("%s/vendors/%s/v1/generation", a.baseURL, getModel(info.OriginModelName)), nil
 	}
 	return fmt.Sprintf("%s/vendors/carrothub/v1/%s/generation", a.baseURL, info.OriginModelName), nil
 }
@@ -73,28 +73,9 @@ func (a *TaskAdaptor) BuildRequestBody(c *gin.Context, info *relaycommon.RelayIn
 	}
 	logger.LogJson(c, "ali video request body", req)
 
-	if a.organization == "fans" { // 转换为对应的请求
-		fansReq := FansRequest{
-			VideoCapability: info.UpstreamModelName,
-			ReferenceImages: req.ReferenceImages,
-			ReferenceVideos: req.ReferenceVideos,
-			PromptExtend:    req.PromptExtend,
-			Resolution:      req.Resolution,
-			FirstFrameUrl:   req.FirstFrame,
-			LastFrameURL:    req.LastFrame,
-			Duration:        req.Duration,
-			Prompt:          req.Prompt,
-			Ratio:           req.Ratio,
-			GenerateAudio:   req.Audio,
-			Seed:            req.Seed,
-			MediaMode:       "multimodal",
-			Provider:        "wan30",
-		}
-		if fansReq.FirstFrameUrl != "" || fansReq.LastFrameURL != "" {
-			fansReq.MediaMode = "first_last_frame"
-		}
-
-		bodyBytes, err := common.Marshal(fansReq)
+	if a.organization == "mio" { // 转换为对应的请求
+		mioReq := req.ToMioRequest(info.OriginModelName)
+		bodyBytes, err := common.Marshal(mioReq)
 		if err != nil {
 			return nil, err
 		}
@@ -200,8 +181,8 @@ func (a *TaskAdaptor) FetchTask(baseUrl, key string, body map[string]any, proxy 
 		return nil, fmt.Errorf("invalid model")
 	}
 	uri := fmt.Sprintf("%s/vendors/carrothub/v1/%s/generation/%s", baseUrl, m, taskID)
-	if a.organization == "fans" {
-		uri = fmt.Sprintf("%s/api/generation-records/%s", baseUrl, taskID)
+	if a.organization == "mio" {
+		uri = fmt.Sprintf("%s/vendors/%s/v1/generation/%s", baseUrl, getModel(m), taskID)
 	}
 
 	req, err := http.NewRequest(http.MethodGet, uri, nil)
@@ -267,7 +248,7 @@ func (a *TaskAdaptor) ConvertToOpenAIVideo(task *model.Task) ([]byte, error) {
 		return nil, errors.Wrap(err, "unmarshal ali response failed")
 	}
 	if aliResp.TaskInfo.Id == "" {
-		a.organization = "fans"
+		a.organization = "mio"
 		resp, err := a.toMuleResponse(task.Data)
 		if err != nil {
 			return nil, err
@@ -308,7 +289,7 @@ func (a *TaskAdaptor) ConvertToMuleVideo(originTask *model.Task) ([]byte, error)
 		return nil, err
 	}
 	if mr.TaskInfo.Id == "" {
-		a.organization = "fans"
+		a.organization = "mio"
 		resp, err := a.toMuleResponse(originTask.Data)
 		if err != nil {
 			return nil, err
@@ -328,28 +309,14 @@ func (a *TaskAdaptor) ConvertToMuleVideo(originTask *model.Task) ([]byte, error)
 
 func (a *TaskAdaptor) toMuleResponse(responseBody []byte) (MuleResponse, error) {
 	var aliResp MuleResponse
-	if a.organization != "fans" {
+	if a.organization != "mio" {
 		err := common.Unmarshal(responseBody, &aliResp)
 		return aliResp, err
 	}
-	var fansResp FansResponse
-	if err := common.Unmarshal(responseBody, &fansResp); err != nil {
+	var mioResp MioResponse
+	if err := common.Unmarshal(responseBody, &mioResp); err != nil {
 		return MuleResponse{}, err
 	}
-	aliResp.TaskInfo.Id = fansResp.Record.TaskId
-	aliResp.TaskInfo.Status = fansResp.Record.Status
-	aliResp.TaskInfo.CreatedAt = fansResp.Record.CreatedAt
-	aliResp.TaskInfo.UpdatedAt = fansResp.Record.UpdatedAt
-	if tErr := fansResp.Record.Error; tErr != "" {
-		aliResp.TaskInfo.Error.Title = "External service execution failed"
-		aliResp.TaskInfo.Error.Detail = tErr
-		aliResp.TaskInfo.Error.Code = 3005
-	}
-	if videoUrl := fansResp.Record.VideoUrl; videoUrl != "" {
-		aliResp.Videos = []string{videoUrl}
-	}
-	if aliResp.TaskInfo.Status == "preparing" {
-		aliResp.TaskInfo.Status = "pending"
-	}
-	return aliResp, nil
+	muleResponse := mioResp.ToMuleResponse()
+	return muleResponse, nil
 }
