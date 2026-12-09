@@ -92,10 +92,10 @@ var mioResolutionPriceRatio = map[string]map[string]float64{
 }
 
 var modelDefaultResolution = map[string]string{
-	"mtree/Berry1.0":           "480P",
-	"mtree/Berry1.0_Turbo":     "480P",
-	"mtree/Berry1.0_SD":        "720P",
-	"mtree/Berry1.0_SD_Turbo":  "720P",
+	"mtree/Berry1.0":           "720P",
+	"mtree/Berry1.0_Turbo":     "1080P",
+	"mtree/Berry1.0_SD":        "1080P",
+	"mtree/Berry1.0_SD_Turbo":  "1080P",
 	"mtree/Berry1.0_HD":        "1080P",
 	"mtree/Berry1.0_HD_Turbo":  "1080P",
 	"mtree/Berry1.0_FHD":       "2K",
