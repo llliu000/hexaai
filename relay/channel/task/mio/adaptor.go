@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strings"
 
 	"github.com/QuantumNous/new-api/common"
 	"github.com/QuantumNous/new-api/constant"
@@ -66,7 +67,7 @@ func (a *TaskAdaptor) EstimateBilling(c *gin.Context, info *relaycommon.RelayInf
 		return nil
 	}
 	payload := mioRequest.Input.Payload
-	resolution := payload.Resolution
+	resolution := strings.ToUpper(payload.Resolution)
 	duration := *payload.Duration
 
 	otherRatios := map[string]float64{

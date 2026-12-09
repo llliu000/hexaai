@@ -50,14 +50,14 @@ type VideoModel struct {
 
 var mioResolutionPriceRatio = map[string]map[string]float64{
 	"mtree/Berry1.0": {
-		"480p":  1,
-		"720p":  0.05 / 0.025,
-		"1080p": 0.10 / 0.025,
+		"480P":  1,
+		"720P":  0.05 / 0.025,
+		"1080P": 0.10 / 0.025,
 	},
 	"mtree/Berry1.0_Turbo": {
-		"480p":  1,
-		"720p":  0.084 / 0.0408,
-		"1080p": 0.168 / 0.0408,
+		"480P":  1,
+		"720P":  0.084 / 0.0408,
+		"1080P": 0.168 / 0.0408,
 	},
 	"mtree/Berry1.0_SD": {
 		"720P":  1,
@@ -92,8 +92,8 @@ var mioResolutionPriceRatio = map[string]map[string]float64{
 }
 
 var modelDefaultResolution = map[string]string{
-	"mtree/Berry1.0":           "480p",
-	"mtree/Berry1.0_Turbo":     "480p",
+	"mtree/Berry1.0":           "480P",
+	"mtree/Berry1.0_Turbo":     "480P",
 	"mtree/Berry1.0_SD":        "720P",
 	"mtree/Berry1.0_SD_Turbo":  "720P",
 	"mtree/Berry1.0_HD":        "1080P",
