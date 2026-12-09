@@ -95,6 +95,7 @@ func (a *TaskAdaptor) toMioRequest(taskReq relaycommon.TaskSubmitReq) (*Request,
 	if payload.Resolution == "" {
 		req.Input.Payload.Resolution = modelDefaultResolution[taskReq.Model]
 	}
+	req.Input.Payload.Resolution = strings.ToUpper(req.Input.Payload.Resolution)
 	if payload.Ratio == "" {
 		req.Input.Payload.Ratio = "adaptive"
 	}
