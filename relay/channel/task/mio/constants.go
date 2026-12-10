@@ -90,43 +90,43 @@ var mioResolutionPriceRatio = map[string]map[string]float64{
 		"4K": 0.3 / 0.28,
 	},
 
-	"mtree/StrawBerry1.0": {
+	"mtree/Strawberry1.0": {
 		"480P":  1,
 		"720P":  0.106 / 0.053,
 		"1080P": 0.212 / 0.053,
 	},
-	"mtree/StrawBerry1.0_Turbo": {
+	"mtree/Strawberry1.0_Turbo": {
 		"480P":  1,
 		"720P":  0.1484 / 0.07208,
 		"1080P": 0.2968 / 0.07208,
 	},
-	"mtree/StrawBerry1.0_SD": {
+	"mtree/Strawberry1.0_SD": {
 		"720P":  1,
 		"1080P": 0.0742 / 0.0636,
 		"2K":    0.0795 / 0.0636,
 		"4K":    0.106 / 0.0636,
 	},
-	"mtree/StrawBerry1.0_SD_Turbo": {
+	"mtree/Strawberry1.0_SD_Turbo": {
 		"720P":  1,
 		"1080P": 0.0901 / 0.0795,
 		"2K":    0.106 / 0.0795,
 		"4K":    0.1272 / 0.0795,
 	},
-	"mtree/StrawBerry1.0_HD": {
+	"mtree/Strawberry1.0_HD": {
 		"1080P": 1,
 		"2K":    0.1378 / 0.1272,
 		"4K":    0.159 / 0.1272,
 	},
-	"mtree/StrawBerry1.0_HD_Turbo": {
+	"mtree/Strawberry1.0_HD_Turbo": {
 		"1080P": 1,
 		"2K":    0.159 / 0.1484,
 		"4K":    0.1802 / 0.1484,
 	},
-	"mtree/StrawBerry1.0_FHD": {
+	"mtree/Strawberry1.0_FHD": {
 		"2K": 1,
 		"4K": 0.265 / 0.2438,
 	},
-	"mtree/StrawBerry1.0_FHD_Turbo": {
+	"mtree/Strawberry1.0_FHD_Turbo": {
 		"2K": 1,
 		"4K": 0.318 / 0.2968,
 	},
@@ -142,12 +142,12 @@ var modelDefaultResolution = map[string]string{
 	"mtree/Berry1.0_FHD":       "2K",
 	"mtree/Berry1.0_FHD_Turbo": "2K",
 
-	"mtree/StrawBerry1.0":           "720P",
-	"mtree/StrawBerry1.0_Turbo":     "1080P",
-	"mtree/StrawBerry1.0_SD":        "1080P",
-	"mtree/StrawBerry1.0_SD_Turbo":  "1080P",
-	"mtree/StrawBerry1.0_HD":        "1080P",
-	"mtree/StrawBerry1.0_HD_Turbo":  "1080P",
-	"mtree/StrawBerry1.0_FHD":       "2K",
-	"mtree/StrawBerry1.0_FHD_Turbo": "2K",
+	"mtree/Strawberry1.0":           "720P",
+	"mtree/Strawberry1.0_Turbo":     "1080P",
+	"mtree/Strawberry1.0_SD":        "1080P",
+	"mtree/Strawberry1.0_SD_Turbo":  "1080P",
+	"mtree/Strawberry1.0_HD":        "1080P",
+	"mtree/Strawberry1.0_HD_Turbo":  "1080P",
+	"mtree/Strawberry1.0_FHD":       "2K",
+	"mtree/Strawberry1.0_FHD_Turbo": "2K",
 }

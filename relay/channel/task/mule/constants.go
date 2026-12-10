@@ -63,10 +63,10 @@ var modelMapping = map[string]string{
 	"berry-1.0-turbo":     "mtree/Berry1.0_Turbo",
 	"berry-1.0-pro-turbo": "mtree/Berry1.0_HD_Turbo",
 
-	"strawberry-1.0":           "mtree/StrawBerry1.0",
-	"strawberry-1.0-pro":       "mtree/StrawBerry1.0_HD",
-	"strawberry-1.0-turbo":     "mtree/StrawBerry1.0_Turbo",
-	"strawberry-1.0-pro-turbo": "mtree/StrawBerry1.0_HD_Turbo",
+	"strawberry-1.0":           "mtree/Strawberry1.0",
+	"strawberry-1.0-pro":       "mtree/Strawberry1.0_HD",
+	"strawberry-1.0-turbo":     "mtree/Strawberry1.0_Turbo",
+	"strawberry-1.0-pro-turbo": "mtree/Strawberry1.0_HD_Turbo",
 }
 
 func getModel(model string) string {
