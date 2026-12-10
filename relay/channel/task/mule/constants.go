@@ -88,7 +88,7 @@ type MuleRequest struct {
 	Ratio           string   `json:"ratio,omitempty"`
 	Duration        int      `json:"duration,omitempty"`
 	Audio           *bool    `json:"audio,omitempty"`
-	Seed            int      `json:"seed,omitempty,omitempty"`
+	Seed            *int     `json:"seed,omitempty,omitempty"`
 	PromptExtend    *bool    `json:"prompt_extend,omitempty"`
 }
 
@@ -146,7 +146,7 @@ func (m *MuleRequest) ToMioRequest(model string) *MioRequest {
 	mr.Input.Payload.Prompt = m.Prompt
 	mr.Input.Payload.Audio = m.Audio
 	mr.Input.Payload.Ratio = m.Ratio
-	mr.Input.Payload.Seed = &m.Seed
+	mr.Input.Payload.Seed = m.Seed
 	mr.Input.Payload.Media = medias
 	mr.Model = getModel(model)
 	return &mr
