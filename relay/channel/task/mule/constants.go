@@ -34,6 +34,27 @@ var muleResolutionPriceRatio = map[string]map[string]float64{
 		"2k":    0.28 / 0.26,
 		"4k":    0.31 / 0.26,
 	},
+	// happywan
+	"strawberry-1.0": {
+		"480p":  1,
+		"720p":  0.106 / 0.053,
+		"1080p": 0.212 / 0.053,
+	},
+	"strawberry-1.0-pro": {
+		"1080p": 1,
+		"2k":    0.212 / 0.1908,
+		"4k":    0.2438 / 0.1908,
+	},
+	"strawberry-1.0-turbo": {
+		"480p":  1,
+		"720p":  0.1484 / 0.07208,
+		"1080p": 0.2968 / 0.07208,
+	},
+	"strawberry-1.0-pro-turbo": {
+		"1080p": 1,
+		"2k":    0.2968 / 0.2756,
+		"4k":    0.3286 / 0.2756,
+	},
 }
 
 var modelMapping = map[string]string{
@@ -41,6 +62,11 @@ var modelMapping = map[string]string{
 	"berry-1.0-pro":       "mtree/Berry1.0_HD",
 	"berry-1.0-turbo":     "mtree/Berry1.0_Turbo",
 	"berry-1.0-pro-turbo": "mtree/Berry1.0_HD_Turbo",
+
+	"strawberry-1.0":           "mtree/StrawBerry1.0",
+	"strawberry-1.0-pro":       "mtree/StrawBerry1.0_HD",
+	"strawberry-1.0-turbo":     "mtree/StrawBerry1.0_Turbo",
+	"strawberry-1.0-pro-turbo": "mtree/StrawBerry1.0_HD_Turbo",
 }
 
 func getModel(model string) string {
